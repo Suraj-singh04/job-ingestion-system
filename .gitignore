@@ -1,54 +1,6 @@
-# Dependencies
 node_modules/
-.pnpm-store/
-.npm/
-.yarn/
-.yarn-cache/
-
-# Build output
 dist/
-build/
-out/
-coverage/
-*.tsbuildinfo
-
-# Environment files
 .env
 .env.*
 !.env.example
-
-# Logs
-logs/
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# Runtime/temp
-tmp/
-temp/
-*.pid
-*.seed
-*.pid.lock
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Editor/IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Test/cache
-.cache/
-.nyc_output/
-jest-cache/
-
-# Optional Python artifacts (if used by backend scripts)
-__pycache__/
-*.py[cod]
-.venv/
-venv/

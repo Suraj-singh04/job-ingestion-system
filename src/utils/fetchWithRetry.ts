@@ -1,13 +1,26 @@
 export async function fetchWithRetry(
   url: string,
   maxRetries = 3,
+  timeoutMs = 5000,
   baseDelay = 1000,
 ): Promise<Response> {
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    try {
-      console.log(`Fetching source (attempt ${attempt + 1})...`);
+    const controller = new AbortController();
 
-      const response = await fetch(url);
+    const timeout = setTimeout(() => {
+      controller.abort();
+    }, timeoutMs);
+
+    try {
+      console.log(
+        `Fetching source (attempt ${attempt + 1}/${maxRetries + 1})...`,
+      );
+
+      const response = await fetch(url, {
+        signal: controller.signal,
+      });
+
+      clearTimeout(timeout);
 
       if (response.ok) {
         return response;
@@ -15,6 +28,8 @@ export async function fetchWithRetry(
 
       throw new Error(`HTTP ${response.status} ${response.statusText}`);
     } catch (error) {
+      clearTimeout(timeout);
+
       if (attempt === maxRetries) {
         throw error;
       }
