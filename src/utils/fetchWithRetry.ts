@@ -1,3 +1,14 @@
+function isRetryableStatus(status: number): boolean {
+  return (
+    status === 408 ||
+    status === 429 ||
+    status === 500 ||
+    status === 502 ||
+    status === 503 ||
+    status === 504
+  );
+}
+
 export async function fetchWithRetry(
   url: string,
   maxRetries = 3,
@@ -25,6 +36,16 @@ export async function fetchWithRetry(
       if (response.ok) {
         return response;
       }
+
+      if (!isRetryableStatus(response.status)) {
+        throw new Error(
+          `Non-retryable HTTP error: ${response.status} ${response.statusText}`,
+        );
+      }
+
+      throw new Error(
+        `Retryable HTTP error: ${response.status} ${response.statusText}`,
+      );
 
       throw new Error(`HTTP ${response.status} ${response.statusText}`);
     } catch (error) {
